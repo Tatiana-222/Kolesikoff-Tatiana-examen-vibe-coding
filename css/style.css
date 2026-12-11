@@ -70,3 +70,24 @@ a:focus {
   text-align: center;
   padding: 5px;
 }
+
+.infos {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #372367;
+  color: #fff0f8;
+  font-family: Cambria, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.infos a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.infos a:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}

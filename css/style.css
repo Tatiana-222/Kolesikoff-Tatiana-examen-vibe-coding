@@ -1,93 +1,304 @@
+:root {
+  color-scheme: dark;
+  --color-background: #372367;
+  --color-text: #fff0f8;
+  --color-accent: #ffffff;
+  --color-border: #bdaedb;
+  --color-focus: #fff0f8;
+  --content-width: 62rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #d9d9d9;
-  font-family: "Times New Roman", serif;
-  font-size: 13px;
-  color: #777777;
-}
-
-.page {
-  background: #eeeeee;
-  border: 3px double #999999;
-}
-
-.bandeau {
-  background: #ff6600;
-  padding: 20px;
-  text-align: center;
-}
-
-.gros-titre {
-  font-family: "Comic Sans MS", cursive;
-  font-size: 30px;
-  color: #ffcc00;
-}
-
-.sous-titre {
-  font-size: 11px;
-  color: #ffe0c0;
-  font-style: italic;
-}
-
-.colonne-gauche {
-  vertical-align: top;
-  background: #cccccc;
-  padding: 10px;
-}
-
-.menu-titre {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-.colonne-droite {
-  vertical-align: top;
-  padding: 10px 20px;
-  text-align: justify;
-}
-
-.titre {
-  font-size: 16px;
-  font-weight: bold;
-  color: #ff6600;
-  margin-top: 15px;
-}
-
-.petit {
-  font-size: 10px;
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Cambria, Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 a {
-  color: #999999;
+  color: var(--color-accent);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+a:focus-visible,
+.skip-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  transform: translateY(-180%);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.container {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: grid;
+  color: var(--color-text);
   text-decoration: none;
 }
 
-a:focus {
-  outline: none;
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.pied {
-  font-size: 10px;
+.brand-description {
+  margin-top: 0.2rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.intro {
+  max-width: 46rem;
+  padding-block: clamp(2rem, 7vw, 4.5rem) 2rem;
+}
+
+.intro h1 {
+  max-width: 14ch;
+  margin: 0.25rem 0 0.75rem;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.intro > p:last-child {
+  max-width: 42rem;
+  margin-bottom: 0;
+  font-size: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 700;
+}
+
+.section {
+  padding-block: 1.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.section-heading {
+  margin-bottom: 1rem;
+}
+
+.section-heading h2,
+.contact-section h2 {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  line-height: 1.2;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.hours-list,
+.price-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours-list li,
+.price-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.hours-list li:first-child,
+.price-list > div:first-child {
+  border-top: 0;
+}
+
+.hours-list strong,
+.price-list dd {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: right;
+}
+
+.closed-days {
+  margin: 0.75rem 0 0;
+}
+
+address {
+  font-style: normal;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.address-card > p {
+  margin-block: 0.8rem;
+}
+
+.visit-note {
+  font-weight: 700;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 0.35rem;
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-weight: 700;
   text-align: center;
-  padding: 5px;
+  text-decoration: none;
 }
 
-.infos {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-  background: #372367;
-  color: #fff0f8;
-  font-family: Cambria, serif;
-  font-size: 16px;
-  line-height: 1.5;
+.button:hover {
+  background: var(--color-background);
+  color: var(--color-accent);
 }
 
-.infos a {
-  color: #ffffff;
-  text-decoration: underline;
+.pricing-card > p {
+  margin-block: 0;
 }
 
-.infos a:focus {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.pricing-card .first-visit {
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.price-list dt {
+  min-width: 0;
+}
+
+.pricing-card > p:last-child {
+  margin-top: 0.9rem;
+}
+
+.workshop-card p {
+  margin-block: 0.75rem 0;
+}
+
+.workshop-card p:first-child {
+  margin-top: 0;
+}
+
+.answer {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact-section {
+  margin-block: 1.75rem 2rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.contact-section p {
+  margin-block: 0.5rem;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer p {
+  margin-block: 1rem;
+}
+
+@media (max-width: 42rem) {
+  .container {
+    width: min(100% - 1.5rem, var(--content-width));
+  }
+
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-nav {
+    gap: 0.6rem 1rem;
+  }
+
+  .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section {
+    padding-block: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
